@@ -1,0 +1,22 @@
+# Jupyter environment for the Coursera ML notebooks (Python 3.13). Build: docker build -f Dockerfile.jupyter -t coursera-ml .
+FROM python:3.13-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1
+
+WORKDIR /app
+
+# Install dependencies first so this layer is cached when only notebooks change
+COPY requirements-ml.txt .
+RUN pip install --upgrade pip && pip install -r requirements-ml.txt
+
+# Copy the notebooks and their data
+COPY . .
+RUN useradd --create-home jovyan && chown -R jovyan /app
+USER jovyan
+
+EXPOSE 8888
+
+# JupyterLab on port 8888. A login token is printed in the container log on start.
+CMD ["jupyter", "lab", "--ip=0.0.0.0", "--port=8888", "--no-browser"]

@@ -1,0 +1,13 @@
+services:
+  coolprop-pro:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports: ["8501:8501"]
+  coursera-ml:
+    build:
+      context: .
+      dockerfile: Dockerfile.jupyter
+    ports: ["8888:8888"]
+    volumes:
+      - .:/app      # edits to the notebooks are saved on your machine
