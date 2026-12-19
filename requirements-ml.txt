@@ -1,0 +1,9 @@
+# Course notebooks and make_figures.py. Tested with Python 3.12, numpy 2.5, scipy 1.18, matplotlib 3.11, pandas 3.0, scikit-learn 1.9
+numpy>=2.0
+scipy>=1.11
+matplotlib>=3.8
+pandas>=2.0
+scikit-learn>=1.3
+Pillow>=10.0
+nltk>=3.8        # ex6/ex6_spam.ipynb only (Porter stemmer)
+jupyter>=1.0

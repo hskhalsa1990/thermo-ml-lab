@@ -1,0 +1,58 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "coolprop-pro"
+dynamic = ["version"]
+description = "CoolProp add-on: refrigeration and power cycles, seasonal performance, comparison tables, plots and export"
+readme = "README.md"
+requires-python = ">=3.10"
+keywords = ["coolprop", "refrigeration", "thermodynamics", "heat pump", "rankine", "streamlit"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Physics",
+]
+dependencies = [
+    "numpy>=2.0",
+    "pandas>=2.0",
+    "matplotlib>=3.8",
+    "Pillow>=10.0",
+    "openpyxl>=3.1",
+    "reportlab>=4.0",
+    "CoolProp",
+]
+
+[project.optional-dependencies]
+app = ["streamlit"]
+dev = ["pytest>=8.0", "streamlit"]
+all = ["streamlit"]
+
+[project.scripts]
+coolprop-pro = "coolprop_pro:main"
+coolprop-seasonal = "coolprop_seasonal:main"
+coolprop-lifecycle = "coolprop_seasonal:lifecycle_main"
+coolprop-export = "coolprop_export:main"
+coolprop-verify = "verify_with_coolprop:main"
+
+# The project is a flat folder of modules (no sub-folders), so it can be uploaded from a phone.
+[tool.setuptools]
+py-modules = [
+    "coolprop_pro",
+    "coolprop_plots",
+    "coolprop_compare",
+    "coolprop_seasonal",
+    "coolprop_export",
+    "coolprop_app",
+    "verify_with_coolprop",
+]
+
+[tool.setuptools.dynamic]
+version = { attr = "coolprop_pro.__version__" }
+
+[tool.pytest.ini_options]
+testpaths = ["."]
+filterwarnings = ["ignore::RuntimeWarning"]
